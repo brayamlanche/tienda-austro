@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PromoBanner from "../components/PromoBanner.astro";
+---
+<Layout title="Nosotros | Tienda Austro">
+  <main>
+    <section class="about-hero">
+      <div class="container about-content">
+        <span class="eyebrow">Nuestra historia</span>
+        <h1>Una tienda cercana, con <em>identidad propia.</em></h1>
+        <p>Tienda Austro nace como una propuesta para reunir productos de moda, accesorios y hogar en un espacio sencillo, cálido y fácil de explorar.</p>
+      </div>
+    </section>
+    <section class="container about-details">
+      <div class="about-image"><img src="/img/bolso.svg" alt="Bolso de estilo artesanal de Tienda Austro" /></div>
+      <div class="about-copy">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2 class="section-heading">Creemos en los detalles que cuentan historias.</h2>
+        <p class="muted">Nuestra tienda busca ofrecer una experiencia de compra clara y agradable. Seleccionamos artículos que combinan utilidad, estilo y personalidad para diferentes gustos y espacios.</p>
+      </div>
+    </section>
+    <section class="values-section">
+      <div class="container">
+        <div class="values-heading"><span class="eyebrow">Lo que nos guía</span><h2 class="section-heading">Nuestra esencia</h2></div>
+        <div class="values-grid">
+          <PromoBanner icono="🛍️" titulo="Nuestra misión" texto="Ofrecer productos de calidad y facilitar las compras con una experiencia sencilla, cercana y confiable." />
+          <PromoBanner icono="🎯" titulo="Nuestra visión" texto="Ser una tienda reconocida por su confianza, innovación y variedad de productos para nuestros clientes." />
+          <PromoBanner icono="🤝" titulo="Nuestros valores" texto="Trabajamos con responsabilidad, honestidad, respeto y compromiso en cada detalle." />
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+<style>
+  .about-hero { padding: 85px 0 90px; background: #f4eadb; text-align: center; }
+  .about-content { max-width: 850px; }
+  .about-content h1 { margin: 16px 0; font: 500 clamp(2.8rem,6vw,4.7rem)/1.08 Georgia,serif; letter-spacing: -.04em; }
+  .about-content h1 em { color: var(--terracotta); font-weight: 400; }
+  .about-content p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+  .about-details { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 65px; padding-block: 75px; }
+  .about-image { overflow: hidden; border-radius: 22px; background: #eef3e6; }
+  .about-image img { display: block; width: 100%; }
+  .about-copy p { max-width: 550px; line-height: 1.8; }
+  .values-section { padding-block: 65px 75px; background: #f5f1e9; }
+  .values-heading { margin-bottom: 28px; text-align: center; }
+  .values-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  @media(max-width:760px) { .about-details { grid-template-columns: 1fr; gap: 30px; } .values-grid { grid-template-columns: 1fr; } }
+</style>

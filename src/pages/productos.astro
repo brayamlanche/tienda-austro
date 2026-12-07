@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+const categorias = ["Todos", ...new Set(productos.map((producto) => producto.categoria))];
+---
+<Layout title="Productos | Tienda Austro">
+  <main class="container catalog">
+    <header class="catalog-header">
+      <span class="eyebrow">Nuestro catálogo</span>
+      <h1 class="section-heading">Productos para cada momento.</h1>
+      <p class="muted">Conoce nuestra selección de moda, hogar y accesorios.</p>
+    </header>
+    <nav class="category-list" aria-label="Categorías de productos">
+      {categorias.map((categoria) => (
+        <a href={categoria === "Todos" ? "#catalogo" : `#${categoria.toLowerCase()}`} class="category-pill">{categoria}</a>
+      ))}
+    </nav>
+    <div id="catalogo" class="catalog-groups">
+      {categorias.filter((categoria) => categoria !== "Todos").map((categoria) => (
+        <section id={categoria.toLowerCase()} class="category-section">
+          <div class="category-heading">
+            <h2>{categoria}</h2>
+            <span>{productos.filter((p) => p.categoria === categoria).length} productos</span>
+          </div>
+          <div class="product-grid">
+            {productos.filter((producto) => producto.categoria === categoria).map((producto) => (
+              <ProductCard producto={producto} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</Layout>
+<style>
+  .catalog { padding-block: 65px 20px; }
+  .catalog-header { text-align: center; }
+  .catalog-header .section-heading { margin-top: 12px; }
+  .catalog-header p { margin: 0; }
+  .category-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 30px 0 55px; }
+  .category-pill { padding: 9px 17px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--ink); font-size: .86rem; text-decoration: none; }
+  .category-pill:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .category-section { margin-bottom: 54px; scroll-margin-top: 125px; }
+  .category-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .category-heading h2 { margin: 0; font: 500 2rem Georgia,serif; }
+  .category-heading span { padding: 5px 10px; border-radius: 999px; background: #f2e8d9; color: var(--terracotta); font-size: .75rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+  @media(max-width:800px) { .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .product-grid { grid-template-columns: 1fr; } }
+</style>

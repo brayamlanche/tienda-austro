@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+const destacados = productos.slice(0, 3);
+---
+<Layout title="Tienda Austro | Inicio">
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Una tienda con identidad</span>
+          <h1>Detalles que hacen <em>especial</em> cada día.</h1>
+          <p>Descubre productos seleccionados para acompañar tu estilo y llenar tus espacios de personalidad.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="/productos">Explorar productos ↗</a>
+            <a class="text-link" href="/nosotros">Conócenos</a>
+          </div>
+          <div class="hero-note"><span>✦</span> Calidad, estilo y cercanía en un solo lugar.</div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-circle"></div>
+          <img src="/img/poncho.svg" alt="Producto artesanal de Tienda Austro" />
+          <div class="hero-stamp">HECHO CON<br />IDENTIDAD</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container intro-strip">
+      <div><span class="eyebrow">Tienda Austro</span><h2>Encuentra algo que vaya contigo.</h2></div>
+      <p>Explora nuestra selección de moda, accesorios y artículos para el hogar.</p>
+    </section>
+
+    <section class="container featured">
+      <div class="section-top">
+        <div><span class="eyebrow">Selección especial</span><h2 class="section-heading">Productos destacados</h2></div>
+        <a class="button-outline" href="/productos">Ver todo el catálogo</a>
+      </div>
+      <div class="product-grid">
+        {destacados.map((producto) => <ProductCard producto={producto} />)}
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div class="container closing-inner">
+        <div><span class="eyebrow">Conoce nuestra propuesta</span><h2>Más que productos, pequeños detalles con significado.</h2></div>
+        <a class="button-primary" href="/nosotros">Sobre Tienda Austro</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+<style>
+  .hero { overflow: hidden; background: #f4eadb; }
+  .hero-grid { min-height: 510px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 35px; padding-block: 55px; }
+  .hero-copy h1 { max-width: 620px; margin: 16px 0; font: 500 clamp(3rem, 6vw, 5.1rem)/1.03 Georgia,serif; letter-spacing: -.045em; }
+  .hero-copy h1 em { color: var(--terracotta); font-weight: 400; }
+  .hero-copy > p { max-width: 510px; color: #666156; font-size: 1.08rem; line-height: 1.8; }
+  .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+  .text-link { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .hero-note { margin-top: 45px; color: #777064; font-size: .82rem; }
+  .hero-note span { color: var(--terracotta); font-size: 1.2rem; margin-right: 7px; }
+  .hero-art { position: relative; min-height: 370px; display: grid; place-items: center; }
+  .hero-circle { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border-radius: 50%; background: #e6d0ac; }
+  .hero-art img { position: relative; width: 82%; max-height: 340px; object-fit: contain; border-radius: 24px; box-shadow: 0 24px 55px rgba(65,45,25,.13); }
+  .hero-stamp { position: absolute; right: 0; bottom: 24px; display: grid; place-items: center; width: 105px; height: 105px; border: 1px solid #b5482f; border-radius: 50%; background: #fbfaf7; color: var(--terracotta); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-align: center; transform: rotate(9deg); }
+  .intro-strip { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-block: 65px 48px; }
+  .intro-strip h2 { max-width: 500px; margin: 8px 0 0; font: 500 2rem Georgia,serif; }
+  .intro-strip p { max-width: 380px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; }
+  .featured { padding-bottom: 75px; }
+  .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 25px; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+  .closing-band { padding-block: 48px; background: #eee2d0; }
+  .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .closing-inner h2 { max-width: 600px; margin: 9px 0 0; font: 500 clamp(1.8rem,3.5vw,2.7rem) Georgia,serif; }
+  @media(max-width:800px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { min-height: 300px; } .hero-art img { max-height: 270px; } .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .intro-strip,.section-top,.closing-inner { align-items: flex-start; flex-direction: column; } .product-grid { grid-template-columns: 1fr; } .hero-actions { flex-wrap: wrap; } .hero-copy h1 { font-size: 3.1rem; } }
+</style>
