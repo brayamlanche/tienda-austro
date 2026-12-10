@@ -1,0 +1,22 @@
+---
+import ProductCard from "../ProductCard.astro";
+import { productos } from "../../data/productos.js";
+const destacados = productos.filter((producto) => producto.destacado);
+---
+<section class="container featured seccion" id="destacados">
+  <div class="section-top">
+    <div><span class="eyebrow">Selección especial</span><h2 class="section-heading">Productos destacados</h2></div>
+    <a class="button-outline" href="/productos">Ver todo el catálogo</a>
+  </div>
+  <div class="product-grid">
+    {destacados.map((producto) => <ProductCard producto={producto} />)}
+  </div>
+</section>
+<style>
+  .seccion { margin-bottom: 56px; }
+  .featured { padding-top: 65px; padding-bottom: 20px; }
+  .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 25px; }
+  .product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+  @media(max-width:800px) { .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .section-top { align-items: flex-start; flex-direction: column; } .product-grid { grid-template-columns: 1fr; } }
+</style>

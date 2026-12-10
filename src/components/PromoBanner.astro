@@ -1,0 +1,14 @@
+---
+const { icono, titulo, texto } = Astro.props;
+---
+<article class="promo-card">
+  <span class="promo-icon" aria-hidden="true">{icono}</span>
+  <h2>{titulo}</h2>
+  <p>{texto}</p>
+</article>
+<style>
+  .promo-card { padding: 30px 24px; border: 1px solid #e8ddca; border-radius: 18px; background: #fff; text-align: center; }
+  .promo-icon { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #f7eee0; font-size: 1.7rem; }
+  h2 { margin: 17px 0 9px; color: var(--terracotta); font: 500 1.4rem Georgia,serif; }
+  p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+</style>

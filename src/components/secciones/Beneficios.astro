@@ -1,0 +1,32 @@
+---
+const beneficios = [
+  { icono: "🚚", titulo: "Envío gratis en Cuenca", texto: "En compras desde $50. Entrega en 24 a 48 horas." },
+  { icono: "🤝", titulo: "Directo del artesano", texto: "Cada pieza viene de talleres y emprendimientos locales." },
+  { icono: "💳", titulo: "Paga como prefieras", texto: "Transferencia, tarjeta o efectivo contra entrega." }
+];
+---
+<section class="benefits-band seccion" id="beneficios">
+  <div class="container">
+    <div class="benefits-heading"><span class="eyebrow">Compra con confianza</span><h2 class="section-heading">¿Por qué comprar en Tienda Austro?</h2></div>
+    <div class="beneficios">
+      {beneficios.map((b) => (
+        <article class="beneficio">
+          <span class="icono" aria-hidden="true">{b.icono}</span>
+          <h3>{b.titulo}</h3>
+          <p>{b.texto}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .seccion { margin-bottom: 56px; }
+  .benefits-band { padding-block: 55px; background: #f5f1e9; }
+  .benefits-heading { margin-bottom: 25px; text-align: center; }
+  .beneficios { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .beneficio { padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+  .icono { font-size: 1.8rem; }
+  .beneficio h3 { margin: 12px 0 8px; font: 500 1.25rem Georgia,serif; }
+  .beneficio p { margin: 0; color: var(--muted); line-height: 1.65; font-size: .9rem; }
+  @media(max-width:760px) { .beneficios { grid-template-columns: 1fr; } }
+</style>

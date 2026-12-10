@@ -1,0 +1,25 @@
+---
+import { productos, crearSlug } from "../../data/productos.js";
+const categorias = [...new Set(productos.map((producto) => producto.categoria))];
+---
+<section class="container seccion" id="categorias">
+  <div class="category-intro"><span class="eyebrow">Explora la tienda</span><h2 class="section-heading">Compra por categorías</h2></div>
+  <div class="category-grid">
+    {categorias.map((categoria) => (
+      <a class="category-card" href={`/productos#${crearSlug(categoria)}`}>
+        <span>{categoria}</span>
+        <small>{productos.filter((p) => p.categoria === categoria).length} productos ↗</small>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .seccion { margin-bottom: 56px; }
+  .category-intro { margin-bottom: 22px; }
+  .category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+  .category-card { min-height: 125px; display: flex; flex-direction: column; justify-content: space-between; padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: #f4eadb; text-decoration: none; transition: .2s ease; }
+  .category-card:hover { transform: translateY(-4px); border-color: var(--terracotta); }
+  .category-card span { font: 500 1.5rem Georgia,serif; }
+  .category-card small { color: var(--terracotta); font-weight: 700; }
+  @media(max-width:650px) { .category-grid { grid-template-columns: 1fr; } }
+</style>

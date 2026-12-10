@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { productos, crearSlug } from "../data/productos.js";
+
+const categorias = [...new Set(productos.map((producto) => producto.categoria))];
+const categoriasSidebar = categorias.map((nombre) => ({ nombre, slug: crearSlug(nombre) }));
+---
+<Layout title="Productos | Tienda Austro">
+  <main class="contenido container catalog-layout">
+    <Sidebar categorias={categoriasSidebar} />
+    <div class="catalog">
+      <header class="catalog-header">
+        <span class="eyebrow">Nuestro catálogo</span>
+        <h1 class="section-heading">Productos para cada momento.</h1>
+        <p class="muted">Conoce nuestra selección de moda, hogar y accesorios.</p>
+      </header>
+      <div id="catalogo" class="catalog-groups">
+        {categorias.map((categoria) => (
+          <section id={crearSlug(categoria)} class="category-section">
+            <div class="category-heading">
+              <h2>{categoria}</h2>
+              <span>{productos.filter((p) => p.categoria === categoria).length} productos</span>
+            </div>
+            <div class="product-grid">
+              {productos.filter((producto) => producto.categoria === categoria).map((producto) => (
+                <ProductCard producto={producto} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>
+<style>
+  .catalog-layout { display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 32px; align-items: start; padding-block: 55px 20px; }
+  .catalog-header { margin-bottom: 38px; }
+  .catalog-header .section-heading { margin-top: 12px; }
+  .catalog-header p { margin: 0; }
+  .category-section { margin-bottom: 54px; scroll-margin-top: 125px; }
+  .category-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .category-heading h2 { margin: 0; font: 500 2rem Georgia,serif; }
+  .category-heading span { padding: 5px 10px; border-radius: 999px; background: #f2e8d9; color: var(--terracotta); font-size: .75rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+  @media(max-width:760px) { .catalog-layout { grid-template-columns: 1fr; } .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .product-grid { grid-template-columns: 1fr; } }
+</style>

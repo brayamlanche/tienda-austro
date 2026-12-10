@@ -1,0 +1,26 @@
+---
+const { categorias = [] } = Astro.props;
+---
+<aside class="sidebar">
+  <h2>Categorías</h2>
+  <nav aria-label="Filtrar por categoría">
+    <a href="#catalogo">Todos los productos</a>
+    {categorias.map((categoria) => <a href={`#${categoria.slug}`}>{categoria.nombre}</a>)}
+  </nav>
+  <div class="sidebar-note">
+    <strong>¿Necesitas ayuda?</strong>
+    <p>Estamos aquí para ayudarte a encontrar el producto ideal.</p>
+    <a href="/nosotros">Contáctanos ↗</a>
+  </div>
+</aside>
+<style>
+  .sidebar { position: sticky; top: 112px; align-self: start; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+  .sidebar h2 { margin: 0 0 15px; font: 500 1.35rem Georgia,serif; }
+  .sidebar nav { display: grid; gap: 7px; }
+  .sidebar nav a { padding: 9px 10px; border-radius: 8px; color: var(--muted); font-size: .9rem; text-decoration: none; }
+  .sidebar nav a:hover { background: #f5eee4; color: var(--terracotta); }
+  .sidebar-note { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .85rem; }
+  .sidebar-note p { color: var(--muted); line-height: 1.55; }
+  .sidebar-note a { color: var(--terracotta); font-weight: 700; text-decoration: none; }
+  @media(max-width:760px) { .sidebar { position: static; } }
+</style>
