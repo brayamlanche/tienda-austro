@@ -1,0 +1,86 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Contacto | Tienda Austro">
+  <main class="container contact-layout">
+    <section class="contact-main">
+      <header class="contact-heading">
+        <span class="eyebrow">Estamos para ayudarte</span>
+        <h1 class="section-heading">Hablemos de lo que necesitas.</h1>
+        <p class="muted">Si tienes preguntas sobre nuestros productos, pedidos o formas de compra, aquí encontrarás nuestros canales de contacto.</p>
+      </header>
+
+      <section class="contact-section" aria-labelledby="contact-info-title">
+        <h2 id="contact-info-title">Información de contacto</h2>
+        <div class="contact-cards">
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <div><h3>Correo electrónico</h3><a href="mailto:contacto@tiendaaustro.com">contacto@tiendaaustro.com</a></div>
+          </article>
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">⌖</span>
+            <div><h3>Ubicación</h3><p>Cuenca, Ecuador</p></div>
+          </article>
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">◷</span>
+            <div><h3>Atención</h3><p>Lunes a viernes · 09:00 a 17:00</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-section help-section" aria-labelledby="help-title">
+        <h2 id="help-title">¿En qué podemos ayudarte?</h2>
+        <p class="muted">Escríbenos para consultar disponibilidad, conocer más detalles de un producto o recibir orientación antes de realizar tu compra.</p>
+        <a class="button-primary" href="mailto:contacto@tiendaaustro.com?subject=Consulta%20Tienda%20Austro">Enviar un correo ↗</a>
+      </section>
+    </section>
+
+    <aside class="contact-aside">
+      <span class="eyebrow">Tienda Austro</span>
+      <h2>Una atención cercana.</h2>
+      <p>Queremos que tu experiencia sea sencilla desde que conoces nuestros productos hasta que eliges el que más te gusta.</p>
+      <div class="aside-divider"></div>
+      <h3>También puedes explorar</h3>
+      <a href="/productos">Ver el catálogo <span>↗</span></a>
+      <a href="/nosotros">Conocer nuestra historia <span>↗</span></a>
+      <a href="/">Volver al inicio <span>↗</span></a>
+    </aside>
+  </main>
+</Layout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-areas: "principal lateral";
+    grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: start;
+    gap: 38px;
+    padding-block: 58px 75px;
+  }
+  .contact-main { grid-area: principal; min-width: 0; }
+  .contact-heading { max-width: 700px; margin-bottom: 42px; }
+  .contact-heading .section-heading { margin-top: 12px; }
+  .contact-heading > p { max-width: 620px; line-height: 1.75; }
+  .contact-section { margin-top: 38px; }
+  .contact-section h2 { margin: 0 0 20px; font: 500 clamp(1.6rem, 3vw, 2.1rem) Georgia, serif; }
+  .contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .contact-card { display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+  .contact-icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #f4eadb; color: var(--terracotta); font-size: 1.2rem; }
+  .contact-card h3 { margin: 1px 0 7px; font-size: .98rem; }
+  .contact-card p, .contact-card a { overflow-wrap: anywhere; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .contact-card a { color: var(--terracotta); }
+  .help-section { padding: 25px; border-radius: 16px; background: #f4eadb; }
+  .help-section p { max-width: 650px; margin-bottom: 22px; line-height: 1.7; }
+  .contact-aside { grid-area: lateral; position: sticky; top: 112px; padding: 25px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+  .contact-aside h2 { margin: 12px 0; font: 500 1.75rem/1.15 Georgia, serif; }
+  .contact-aside p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+  .aside-divider { height: 1px; margin: 23px 0; background: var(--line); }
+  .contact-aside h3 { margin: 0 0 12px; font-size: .95rem; }
+  .contact-aside > a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid #f0ece5; color: var(--terracotta); font-size: .9rem; text-decoration: none; }
+  .contact-aside > a:last-child { border-bottom: 0; }
+  @media (max-width: 760px) {
+    .contact-layout { grid-template-areas: "principal" "lateral"; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 38px 55px; }
+    .contact-aside { position: static; }
+  }
+  @media (max-width: 520px) { .contact-cards { grid-template-columns: minmax(0, 1fr); } .help-section { padding: 20px; } }
+</style>
