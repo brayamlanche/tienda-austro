@@ -1,0 +1,10 @@
+WIREFRAMES - TIENDA AUSTRO
+
+1. Inicio
+El encabezado reúne la marca y los enlaces principales para que la navegación sea fácil de encontrar. La presentación principal muestra el mensaje de la tienda y un acceso al catálogo. Debajo se ubican los productos destacados y las secciones informativas. El pie de página agrupa enlaces secundarios.
+
+2. Productos
+Se utiliza una barra lateral para mostrar las categorías y permitir que el usuario ubique los productos por tipo. El contenido principal se organiza en tarjetas dentro de una cuadrícula, lo que facilita comparar visualmente los artículos. En pantallas pequeñas la barra lateral y los productos se acomodan en una sola columna.
+
+3. Contacto
+El contenido principal se divide en información de contacto y ayuda al cliente. A la derecha se ubica una barra lateral con accesos rápidos a otras páginas. En celular las áreas pasan a una sola columna para evitar el desplazamiento horizontal y mantener legible el contenido.

@@ -1,0 +1,46 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { artesanos } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano }
+  }));
+}
+
+const { artesano } = Astro.props;
+---
+<Layout title={`${artesano.nombre} | Tienda Austro`}>
+  <main class="container artisan-detail">
+    <a class="back-link" href="/#artesanos">← Volver a Nuestros artesanos</a>
+    <div class="detail-grid">
+      <div class="artisan-image">
+        <img src={artesano.imagen} alt={`Trabajo artesanal de ${artesano.nombre}`} />
+      </div>
+      <section class="artisan-copy">
+        <span class="eyebrow">Artesanía del Austro</span>
+        <h1 class="section-heading">{artesano.nombre}</h1>
+        <p class="artisan-location">{artesano.ciudad}, Ecuador</p>
+        <h2>Especialidad</h2>
+        <p>{artesano.especialidad}</p>
+        <h2>Sobre el taller</h2>
+        <p class="description">{artesano.descripcion}</p>
+        <a class="button-primary" href="/contacto">Consultar en Tienda Austro ↗</a>
+      </section>
+    </div>
+  </main>
+</Layout>
+<style>
+  .artisan-detail { padding-block: 42px 80px; }
+  .back-link { display: inline-block; margin-bottom: 28px; color: var(--terracotta); font-weight: 700; text-decoration: none; }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; }
+  .artisan-image { overflow: hidden; border-radius: 22px; background: #f3eee6; }
+  .artisan-image img { display: block; width: 100%; }
+  .artisan-copy h1 { margin-top: 12px; }
+  .artisan-copy h2 { margin: 24px 0 7px; font: 500 1.35rem Georgia,serif; }
+  .artisan-copy p { color: var(--muted); line-height: 1.7; }
+  .artisan-location { color: var(--terracotta) !important; font-weight: 700; }
+  .description { margin-bottom: 25px; }
+  @media(max-width:700px) { .detail-grid { grid-template-columns: 1fr; gap: 28px; } }
+</style>

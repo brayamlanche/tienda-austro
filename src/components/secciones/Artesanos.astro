@@ -1,0 +1,36 @@
+---
+import { artesanos } from "../../data/artesanos.js";
+---
+<section id="artesanos" class="container artisans-section">
+  <div class="section-intro">
+    <span class="eyebrow">Tradición que inspira</span>
+    <h2 class="section-heading">Nuestros artesanos</h2>
+    <p class="muted">Conoce algunos talleres que representan el talento y la creatividad de nuestra región.</p>
+  </div>
+  <div class="artisan-grid">
+    {artesanos.map((taller, index) => (
+      <article class="artisan-card">
+        <span class="artisan-number">0{index + 1}</span>
+        <h3>{taller.nombre}</h3>
+        <p class="artisan-city">{taller.ciudad}</p>
+        <p class="muted">{taller.especialidad}</p>
+        <a href={`/artesano/${taller.slug}`} aria-label={`Conocer el taller ${taller.nombre}`}>Conocer taller ↗</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artisans-section { padding-block: 58px 72px; }
+  .section-intro { max-width: 620px; margin-bottom: 26px; }
+  .section-intro p { line-height: 1.7; }
+  .artisan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .artisan-card { position: relative; min-width: 0; padding: 26px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+  .artisan-number { color: var(--terracotta); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+  .artisan-card h3 { margin: 17px 0 6px; font: 500 1.45rem Georgia, serif; }
+  .artisan-card p { margin: 5px 0; line-height: 1.55; }
+  .artisan-city { color: var(--terracotta); font-size: .9rem; font-weight: 700; }
+  .artisan-card > a { display: inline-block; margin-top: 12px; color: var(--terracotta); font-size: .88rem; font-weight: 800; text-decoration: none; }
+  .artisan-card > a:hover { text-decoration: underline; }
+  @media (max-width: 700px) { .artisan-grid { grid-template-columns: 1fr; } }
+</style>
